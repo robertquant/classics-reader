@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}首页 · 本地古籍库{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>本地古籍阅读与检索</h1>
+    <p>导入 chinese-poetry 数据后，可以在本地阅读、查句和全文检索。</p>
+  </div>
+  <a class="primary" href="/import">导入数据</a>
+</section>
+
+<section class="stats">
+  <div><strong>{{ stats.book_count }}</strong><span>书籍</span></div>
+  <div><strong>{{ stats.chapter_count }}</strong><span>篇章</span></div>
+  <div><strong>{{ "{:,}".format(stats.char_count) }}</strong><span>字符</span></div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>最近书籍</h2>
+    <a href="/books">查看全部</a>
+  </div>
+  <div class="book-grid">
+    {% for book in recent %}
+      <a class="book-card" href="/books/{{ book.id }}">
+        <span>{{ book.category or "未分类" }}</span>
+        <h3>{{ book.title }}</h3>
+        <p>{{ book.dynasty or "朝代未录" }}</p>
+      </a>
+    {% else %}
+      <p class="empty">还没有数据，先导入 chinese-poetry。</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

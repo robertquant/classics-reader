@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}导入 · 本地古籍库{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>导入 chinese-poetry</h1>
+    <p>先把仓库下载到本地，再从这里导入 JSON 数据。</p>
+  </div>
+</section>
+
+<section class="panel">
+  <form class="import-form" method="post" action="/import/chinese-poetry">
+    <label>
+      仓库路径
+      <input name="source_path" value="data/sources/chinese-poetry">
+    </label>
+    <label>
+      导入篇章上限
+      <input name="limit" type="number" min="0" value="1000">
+    </label>
+    <label class="check">
+      <input name="replace" type="checkbox" value="true">
+      替换已导入的同名数据
+    </label>
+    <button type="submit">开始导入</button>
+  </form>
+  <pre class="command">git clone --depth 1 https://github.com/chinese-poetry/chinese-poetry.git data/sources/chinese-poetry</pre>
+  {% if message %}<p class="message">{{ message }}</p>{% endif %}
+  {% if summary %}
+    <ul class="summary">
+      {% for title, count in summary.items() %}
+        <li>{{ title }}：{{ count }} 篇</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>
+{% endblock %}

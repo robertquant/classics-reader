@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}本地古籍库{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">本地古籍库</a>
+      <nav>
+        <a href="/books">书库</a>
+        <a href="/search">搜索</a>
+        <a href="/import">导入</a>
+      </nav>
+      <form class="quick-search" action="/search" method="get">
+        <input name="q" placeholder="搜索原文、作者、题名" value="{{ q or '' }}">
+        <button type="submit">搜索</button>
+      </form>
+    </header>
+    <main class="container">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}书库 · 本地古籍库{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>书库</h1>
+  <form class="filters" method="get">
+    <input name="q" value="{{ q }}" placeholder="书名、作者">
+    <select name="dynasty">
+      <option value="">全部朝代</option>
+      {% for item in dynasties %}
+        <option value="{{ item.dynasty }}" {% if item.dynasty == dynasty %}selected{% endif %}>{{ item.dynasty }}</option>
+      {% endfor %}
+    </select>
+    <select name="category">
+      <option value="">全部分类</option>
+      {% for item in categories %}
+        <option value="{{ item.category }}" {% if item.category == category %}selected{% endif %}>{{ item.category }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">筛选</button>
+  </form>
+</section>
+
+<div class="book-grid">
+  {% for book in books %}
+    <a class="book-card" href="/books/{{ book.id }}">
+      <span>{{ book.category or "未分类" }}</span>
+      <h3>{{ book.title }}</h3>
+      <p>{{ book.dynasty or "朝代未录" }} · {{ book.chapter_count }} 篇</p>
+    </a>
+  {% else %}
+    <p class="empty">没有匹配的书籍。</p>
+  {% endfor %}
+</div>
+{% endblock %}

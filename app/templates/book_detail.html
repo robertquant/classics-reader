@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} · 本地古籍库{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>{{ book.title }}</h1>
+    <p>{{ book.category or "未分类" }} · {{ book.dynasty or "朝代未录" }} · {{ chapter_count }} 篇章</p>
+  </div>
+  {% if chapters %}
+    <a class="primary" href="/read/{{ chapters[0].id }}">开始阅读</a>
+  {% endif %}
+</section>
+
+<form class="inline-search" action="/search" method="get">
+  <input type="hidden" name="book_id" value="{{ book.id }}">
+  <input name="q" placeholder="只搜索《{{ book.title }}》">
+  <button type="submit">书内搜索</button>
+</form>
+
+<section class="chapter-list">
+  {% for chapter in chapters %}
+    <a href="/read/{{ chapter.id }}">
+      <span>{{ chapter.chapter_order }}</span>
+      <strong>{{ chapter.title }}</strong>
+      {% if chapter.author %}<em>{{ chapter.author }}</em>{% endif %}
+    </a>
+  {% endfor %}
+</section>
+{% if chapter_count > chapters|length %}
+  <p class="empty">当前只显示前 {{ chapters|length }} 篇，搜索可以覆盖全书。</p>
+{% endif %}
+{% endblock %}

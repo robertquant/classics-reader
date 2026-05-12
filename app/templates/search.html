@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}搜索 · 本地古籍库{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>全文搜索</h1>
+  <form class="filters" method="get">
+    <input name="q" value="{{ q }}" placeholder="输入词语或句子">
+    <select name="mode">
+      <option value="fts" {% if mode == "fts" %}selected{% endif %}>全文索引</option>
+      <option value="exact" {% if mode == "exact" %}selected{% endif %}>精确包含</option>
+    </select>
+    <select name="book_id">
+      <option value="">全库</option>
+      {% for book in books %}
+        <option value="{{ book.id }}" {% if book_id == book.id %}selected{% endif %}>{{ book.title }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">搜索</button>
+  </form>
+</section>
+
+<section class="results">
+  {% for row in results %}
+    <a class="result" href="/read/{{ row.chapter_id }}?highlight={{ q }}">
+      <div>
+        <strong>{{ row.book_title }}</strong>
+        <span>{{ row.dynasty or "" }} · {{ row.chapter_title }}{% if row.author %} · {{ row.author }}{% endif %}</span>
+      </div>
+      <p>{{ row.snippet | safe }}</p>
+    </a>
+  {% else %}
+    {% if q %}<p class="empty">没有找到结果。</p>{% else %}<p class="empty">输入关键词开始搜索。</p>{% endif %}
+  {% endfor %}
+</section>
+{% endblock %}

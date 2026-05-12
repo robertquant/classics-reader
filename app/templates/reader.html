@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ chapter.title }} · {{ book.title }}{% endblock %}
+{% block content %}
+<div class="reader-layout">
+  <aside class="toc">
+    <a class="back" href="/books/{{ book.id }}">← {{ book.title }}</a>
+    {% for item in chapters %}
+      <a class="{% if item.id == chapter.id %}active{% endif %}" href="/read/{{ item.id }}">{{ item.chapter_order }}. {{ item.title }}</a>
+    {% endfor %}
+  </aside>
+  <article class="reader">
+    <div class="reader-tools">
+      <div>
+        <p>{{ book.title }}</p>
+        <h1>{{ chapter.title }}</h1>
+        {% if chapter.author %}<span>{{ chapter.author }}</span>{% endif %}
+      </div>
+      <form method="post" action="/bookmark/{{ chapter.id }}">
+        <button type="submit">书签</button>
+      </form>
+    </div>
+    <pre>{{ chapter.content }}</pre>
+    <nav class="pager">
+      {% if prev_chapter %}<a href="/read/{{ prev_chapter.id }}">上一章</a>{% else %}<span></span>{% endif %}
+      {% if next_chapter %}<a href="/read/{{ next_chapter.id }}">下一章</a>{% endif %}
+    </nav>
+  </article>
+</div>
+{% endblock %}
